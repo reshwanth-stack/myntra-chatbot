@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myntra | Fashion Shopping</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="#" class="logo">MYNTRA<span>.</span></a>
+
+        <div class="search-box">
+            <span>🔍</span>
+            <input type="search" id="searchInput"
+                   placeholder="Search for products, brands and more">
+        </div>
+
+        <div class="header-actions">
+            <button id="openCart" class="cart-button">
+                🛒 Cart
+                <span id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- CATEGORY NAVIGATION -->
+    <nav class="category-nav">
+        <button class="nav-category active" data-category="All">All</button>
+        <button class="nav-category" data-category="Men">Men</button>
+        <button class="nav-category" data-category="Women">Women</button>
+        <button class="nav-category" data-category="Kids">Kids</button>
+        <button class="nav-category" data-category="Footwear">Footwear</button>
+        <button class="nav-category" data-category="Accessories">Accessories</button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div>
+            <p class="hero-label">FASHION THAT DEFINES YOU</p>
+            <h1>Style is a way<br>to say who you are.</h1>
+            <p>Discover fashion, explore trends and find your style.</p>
+            <button class="primary-btn" onclick="scrollToProducts()">
+                Explore Collection
+            </button>
+        </div>
+        <div class="hero-decoration">✦</div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container" id="productsSection">
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">OUR COLLECTION</p>
+                <h2>Trending Products</h2>
+                <p id="productCountText">Explore our collection</p>
+            </div>
+        </div>
+
+        <!-- FILTERS -->
+        <section class="filter-section">
+
+            <div class="filter-group">
+                <label for="categoryFilter">Category</label>
+                <select id="categoryFilter">
+                    <option value="All">All Categories</option>
+                    <option value="Men">Men</option>
+                    <option value="Women">Women</option>
+                    <option value="Kids">Kids</option>
+                    <option value="Footwear">Footwear</option>
+                    <option value="Accessories">Accessories</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="brandFilter">Brand</label>
+                <select id="brandFilter">
+                    <option value="All">All Brands</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="priceFilter">Maximum Price</label>
+                <select id="priceFilter">
+                    <option value="100000">Any Price</option>
+                    <option value="500">Under ₹500</option>
+                    <option value="1000">Under ₹1,000</option>
+                    <option value="2000">Under ₹2,000</option>
+                    <option value="3000">Under ₹3,000</option>
+                    <option value="5000">Under ₹5,000</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="ratingFilter">Minimum Rating</label>
+                <select id="ratingFilter">
+                    <option value="0">All Ratings</option>
+                    <option value="3">3+ Stars</option>
+                    <option value="4">4+ Stars</option>
+                    <option value="4.5">4.5+ Stars</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label for="sortFilter">Sort By</label>
+                <select id="sortFilter">
+                    <option value="default">Recommended</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                    <option value="rating">Highest Rated</option>
+                    <option value="discount">Biggest Discount</option>
+                </select>
+            </div>
+
+            <button class="reset-btn" id="resetFilters">Reset</button>
+
+        </section>
+
+        <!-- PRODUCT GRID -->
+        <section id="productGrid" class="product-grid"></section>
+
+        <p id="emptyMessage" class="empty-message" hidden>
+            No products found. Try changing your filters.
+        </p>
+
+    </main>
+
+    <!-- PRODUCT DETAIL MODAL -->
+    <div id="productModal" class="modal">
+        <div class="modal-content product-modal-content">
+            <button class="close-btn" id="closeProductModal">×</button>
+            <div id="productDetail"></div>
+        </div>
+    </div>
+
+    <!-- CART SIDEBAR -->
+    <div id="cartOverlay" class="overlay"></div>
+
+    <aside id="cartPanel" class="cart-panel">
+        <div class="cart-header">
+            <h2>My Shopping Bag</h2>
+            <button id="closeCart" class="close-btn">×</button>
+        </div>
+
+        <div id="cartItems" class="cart-items"></div>
+
+        <div class="coupon-area">
+            <input type="text" id="couponInput" placeholder="Enter coupon code">
+            <button id="applyCoupon">Apply</button>
+            <p id="couponMessage"></p>
+        </div>
+
+        <div class="cart-summary">
+            <p>Subtotal <strong id="cartSubtotal">₹0</strong></p>
+            <p>Discount <strong id="cartDiscount">₹0</strong></p>
+            <p>Shipping <strong id="cartShipping">₹0</strong></p>
+            <h3>Total <span id="cartTotal">₹0</span></h3>
+            <button id="checkoutButton" class="primary-btn full-btn">
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- CHECKOUT MESSAGE -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-content">
+            <button class="close-btn" id="closeCheckout">×</button>
+            <h2>Order Confirmation</h2>
+            <div id="checkoutDetails"></div>
+        </div>
+    </div>
+
+    <!-- CHATBOT FLOATING BUTTON -->
+    <button id="chatToggle" class="chat-toggle" aria-label="Open chatbot">
+        <span>💬</span>
+    </button>
+
+    <!-- CHATBOT WINDOW -->
+    <section id="chatWindow" class="chat-window">
+
+        <header class="chat-header">
+            <div class="bot-avatar">✦</div>
+            <div>
+                <h3>Myntra Assistant</h3>
+                <p><span class="online-dot"></span> Online | Shopping Assistant</p>
+            </div>
+            <button id="clearChat" title="Clear chat">↻</button>
+            <button id="closeChat" title="Close chat">×</button>
+        </header>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div id="quickReplies" class="quick-replies"></div>
+
+        <form id="chatForm" class="chat-input-area">
+            <input type="text" id="chatInput"
+                   placeholder="Ask me anything..."
+                   maxlength="500"
+                   autocomplete="off">
+            <button type="submit">➤</button>
+        </form>
+
+        <p class="chat-footer">Powered by Smart Shopping Assistant</p>
+
+    </section>
+
+    <!-- JAVASCRIPT FILES -->
+    <!-- Order matters: data first, then app logic and chatbot logic -->
+    <script src="js/products.js"></script>
+    <script src="js/nlp.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/responses.js"></script>
+    <script src="js/chatbot.js"></script>
+
+</body>
+</html>
